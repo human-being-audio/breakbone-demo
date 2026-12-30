@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakbone: split a drum break into 8 stems and MIDI</title>
+<meta name="description" content="Drop in a drum recording and get kick, snare, ghost snare, hats, cymbals, toms, percussion and room stems, plus MIDI. Runs in your browser.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="https://github.com/human-being-audio/breakbone-cli" target="_blank" rel="noopener"><img src="logo.svg" alt="Breakbone" height="34"></a>
+  <nav>
+    <a href="https://github.com/human-being-audio/breakbone-cli" target="_blank" rel="noopener">Get the free app</a>
+    <a href="https://humanbeingaudio.com/research/breakbone" target="_blank" rel="noopener">How it works</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Split a drum break into 8 stems and MIDI</h1>
+  <p class="lede">It runs in your browser, so your audio never leaves your computer.</p>
+
+  <section id="pick" aria-label="Choose a recording">
+    <label id="drop">
+      <input id="file" type="file" accept="audio/*,.wav,.mp3,.flac,.m4a,.ogg,.aif,.aiff">
+      <strong>Drop a drum recording here, or choose a file</strong>
+      <span>Drums only, up to <span id="limit">60</span> seconds. Longer files are cut to fit.</span>
+    </label>
+    <div class="examples">
+      <span>Or try one:</span>
+      <button type="button" data-example="vintage" data-name="Vintage kit">Vintage kit</button>
+      <button type="button" data-example="studio" data-name="Studio kit">Studio kit</button>
+      <button type="button" data-example="174" data-name="174 BPM break">174 BPM break</button>
+    </div>
+  </section>
+
+  <p id="error" role="alert" hidden></p>
+
+  <section id="working" hidden aria-live="polite">
+    <div class="row"><strong id="stage"></strong><button type="button" id="cancel">Cancel</button></div>
+    <progress id="bar"></progress>
+    <p id="detail"></p>
+  </section>
+
+  <section id="result" hidden aria-label="Stems">
+    <div class="transport">
+      <button type="button" id="play" class="primary">Play</button>
+      <button type="button" id="original" aria-pressed="false">Original</button>
+      <span id="time" class="num">0:00.0</span>
+      <span id="facts" class="num"></span>
+      <button type="button" id="zip">Download stems and MIDI</button>
+    </div>
+    <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Playback position">
+    <div id="stems"></div>
+    <p class="note">Marks above each waveform are the hits written to the MIDI file. You can use the stems and MIDI in music you sell. <a href="https://huggingface.co/seandearnaley/breakbone/blob/main/LICENSE" target="_blank" rel="noopener">License</a></p>
+    <p class="note">For longer files, batches and offline use, <a href="https://github.com/human-being-audio/breakbone-cli#install" target="_blank" rel="noopener">install the free command-line app</a>. It's faster too.</p>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
