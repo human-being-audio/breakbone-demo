@@ -1,0 +1,11 @@
+Breakbone browser demo
+Copyright 2026 Human Being Audio
+
+The Apache License 2.0 in LICENSE applies only to the source code in this
+repository. The pre-trained neural model weights (Breakbone-v3.bbm) are not
+included here. The demo downloads them from Hugging Face, where they are
+distributed under the Human Being Audio Breakbone Model License v1.1:
+https://huggingface.co/seandearnaley/breakbone/blob/main/LICENSE
+
+This product includes pocketfft, which is distributed under the BSD 3-Clause
+License. See web/engine/LICENSE-pocketfft.md.
