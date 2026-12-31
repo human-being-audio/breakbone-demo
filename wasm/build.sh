@@ -9,8 +9,8 @@ out="$here/../web/engine"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$out"
-cp "$cli"/src/*.h "$cli"/src/decompiler.cpp "$cli"/src/midi.cpp "$cli"/src/refiner.cpp "$cli"/src/transcriber.cpp \
-   "$cli"/src/weights.cpp "$tmp/"
+cp "$cli"/src/*.h "$cli"/src/decompiler.cpp "$cli"/src/midi.cpp "$cli"/src/refiner.cpp "$cli"/src/tempo.cpp \
+   "$cli"/src/transcriber.cpp "$cli"/src/weights.cpp "$tmp/"
 python3 "$here/patch_gemm.py" "$cli/src/gemm.h" "$tmp/gemm.h"
 
 build() { # name, extra flags
